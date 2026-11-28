@@ -1,49 +1,44 @@
 package Stack;
 
-import java.util.HashMap;
-import java.util.Stack;
+import java.util.*;
 
 public class MinStack {
-    private Stack<Integer> stack;
-    private Integer min;
+     Stack<Integer> stack;
+     Stack<Integer> sortedStack;
 
 
 
     public MinStack() {
         this.stack = new Stack<>();
+        this.sortedStack = new Stack<>();
     }
 
 
     public void push(int value) {
-        if(stack.isEmpty()) {
-            min = value;
-        }
         this.stack.push(value);
-        if(min > value)  {
-            min = value;
+        if(sortedStack.isEmpty()) {
+           sortedStack.push(value);
+           return;
         }
-
-
+        if(sortedStack.getLast() < value) {
+            sortedStack.add(sortedStack.getLast());
+        } else {
+            sortedStack.add(value);
+        }
     }
 
     public void pop() {
-        this.stack.pop();
-        if(min == stack.getFirst()) {
+       this.stack.pop();
+       sortedStack.pop();
 
-        }
-        if(stack.isEmpty()) {
-            min = null;
-        }
     }
 
     public int top() {
-        return this.stack.getFirst();
+            return this.stack.getLast();
     }
 
     public int getMin() {
-        return min;
-
-
+        return sortedStack.getLast();
     }
 
 }

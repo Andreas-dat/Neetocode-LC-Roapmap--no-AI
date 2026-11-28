@@ -2,11 +2,20 @@ import ArraysAndHashing.*;
 import Stack.*;
 
 void main() {
-   ValidParentheses v = new ValidParentheses();
+    MinStack ms = new MinStack();
 
-   String s = "()";
 
-    System.out.println(v.isValidParenthese(s));
+    ms.push(-2);
+    ms.push(0);
+    ms.push(-3);
+    ms.push(-9);
+
+    ms.pop();
+    int min = ms.getMin();
+
+    ms.pop();
+
+    System.out.println(min);
 
 
 
