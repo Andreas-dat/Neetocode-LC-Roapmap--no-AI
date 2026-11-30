@@ -2,21 +2,17 @@ import ArraysAndHashing.*;
 import Stack.*;
 
 void main() {
-    MinStack ms = new MinStack();
 
 
-    ms.push(-2);
-    ms.push(0);
-    ms.push(-3);
-    ms.push(-9);
+    DailyTemperatures ds = new DailyTemperatures();
 
-    ms.pop();
-    int min = ms.getMin();
+    int[] temps = {1,2,3,0,1,2,3};
 
-    ms.pop();
+    int[] warm = ds.dailyTempertures(temps);
 
-    System.out.println(min);
-
+    for(int i : warm ) {
+        System.out.println(i);
+    }
 
 
 
