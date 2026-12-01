@@ -4,24 +4,26 @@ public class ContainerWithWater {
     public int maxArea(int[] height) {
         int start = 0;
         int end = height.length - 1;
+        int max;
+        int resMax = 0;
 
-        while(end -1 != start && (height[start] < height[start+1] || height[end] < height[end-1])) {
+        while(start != end ) {
             if(height[start] > height[end]) {
+                max = height[end] * (end - start);
+                if(max > resMax) {
+                    resMax = max;
+                }
                 end--;
             }
             else{
+                max = height[start] * (end - start);
+                if(max > resMax) {
+                    resMax = max;
+                }
                 start++;
             }
         }
-        int res = end - start;
-        if(res == 1) {
-            res = 2;
-
-        }
-        if(height[start] > height[end]) {
-            return height[end] * res;
-        }
-        return height[start] * res;
+        return resMax;
 
 
     }
