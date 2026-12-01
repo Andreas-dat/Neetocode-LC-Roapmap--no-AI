@@ -1,19 +1,18 @@
 import ArraysAndHashing.*;
 import Stack.*;
+import TwoPointer.ContainerWithWater;
+import TwoPointer.ThreeSum;
+import TwoPointer.ValidPalidrone;
 
 void main() {
 
+    ContainerWithWater c = new ContainerWithWater();
 
-    DailyTemperatures ds = new DailyTemperatures();
-
-    int[] temps = {1,2,3,0,1,2,3};
-
-    int[] warm = ds.dailyTemperatures(temps);
-
-    for(int i : warm ) {
-        System.out.println(i);
-    }
-
+    int[] nums = {1,2,4,3};
+    int[] height = new int[]{1, 8, 6, 2, 5, 4, 8, 3, 7};
+    System.out.println(c.maxArea(nums));
 
 
 }
+
+
